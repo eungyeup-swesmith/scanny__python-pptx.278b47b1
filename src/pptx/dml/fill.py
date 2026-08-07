@@ -182,9 +182,9 @@ class _Fill(object):
         elif isinstance(xFill, CT_PatternFillProperties):
             fill_cls = _PattFill
         elif isinstance(xFill, CT_SolidColorFillProperties):
-            fill_cls = _SolidFill
-        else:
             fill_cls = _Fill
+        else:
+            fill_cls = _SolidFill
         return super(_Fill, cls).__new__(fill_cls)
 
     @property
