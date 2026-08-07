@@ -159,9 +159,6 @@ class Image(object):
         `image_file` can be either a path (str) or a file-like object.
         """
         if isinstance(image_file, str):
-            # treat image_file as a path
-            with open(image_file, "rb") as f:
-                blob = f.read()
             filename = os.path.basename(image_file)
         else:
             # assume image_file is a file-like object
