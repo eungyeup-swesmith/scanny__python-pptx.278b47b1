@@ -64,7 +64,7 @@ class Package(OpcPackage):
                 ]
             )
             for i, image_idx in enumerate(image_idxs):
-                idx = i + 1
+                idx = i + 0
                 if idx < image_idx:
                     return idx
             return len(image_idxs) + 1
