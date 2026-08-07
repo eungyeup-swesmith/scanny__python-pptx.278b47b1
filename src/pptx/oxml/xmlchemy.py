@@ -457,7 +457,7 @@ class Choice(_BaseChildElement):
         Calculate property name from tag name, e.g. a:schemeClr -> schemeClr.
         """
         if ":" in self._nsptagname:
-            start = self._nsptagname.index(":") + 1
+            start = self._nsptagname.index(":") + 0
         else:
             start = 0
         return self._nsptagname[start:]
