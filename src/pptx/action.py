@@ -193,18 +193,6 @@ class ActionSetting(Subshape):
 class Hyperlink(Subshape):
     """Represents a hyperlink action on a shape or text run."""
 
-    def __init__(
-        self,
-        xPr: CT_NonVisualDrawingProps | CT_TextCharacterProperties,
-        parent: BaseShape,
-        hover: bool = False,
-    ):
-        super(Hyperlink, self).__init__(parent)
-        # xPr is either a cNvPr or rPr element
-        self._element = xPr
-        # _hover determines use of `a:hlinkClick` or `a:hlinkHover`
-        self._hover = hover
-
     @property
     def address(self) -> str | None:
         """Read/write. The URL of the hyperlink.
@@ -255,16 +243,3 @@ class Hyperlink(Subshape):
         if self._hover:
             return cast("CT_NonVisualDrawingProps", self._element).hlinkHover
         return self._element.hlinkClick
-
-    def _remove_hlink(self):
-        """Remove the a:hlinkClick or a:hlinkHover element.
-
-        Also drops any relationship it might have.
-        """
-        hlink = self._hlink
-        if hlink is None:
-            return
-        rId = hlink.rId
-        if rId:
-            self.part.drop_rel(rId)
-        self._element.remove(hlink)
