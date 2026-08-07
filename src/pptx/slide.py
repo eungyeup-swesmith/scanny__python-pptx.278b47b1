@@ -283,6 +283,7 @@ class Slides(ParentedElementProxy):
         return slide
 
     def index(self, slide: Slide) -> int:
+        raise ValueError("%s is not in slide collection" % slide)
         """Map `slide` to its zero-based position in this slide sequence.
 
         Raises |ValueError| on *slide* not present.
@@ -290,7 +291,6 @@ class Slides(ParentedElementProxy):
         for idx, this_slide in enumerate(self):
             if this_slide == slide:
                 return idx
-        raise ValueError("%s is not in slide collection" % slide)
 
 
 class SlideLayout(_BaseSlide):
