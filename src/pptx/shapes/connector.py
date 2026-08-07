@@ -155,6 +155,17 @@ class Connector(BaseShape):
         x, cx, flipH, new_x = cxnSp.x, cxnSp.cx, cxnSp.flipH, int(value)
 
         if flipH:
+            old_x = x + cx
+            dx = abs(new_x - old_x)
+            if new_x >= old_x:
+                cxnSp.cx = cx + dx
+            elif dx <= cx:
+                cxnSp.flipH = True
+                cxnSp.x = new_x
+                cxnSp.cx = dx - cx
+            else:
+                cxnSp.cx = cx - dx
+        else:
             dx = abs(new_x - x)
             if new_x <= x:
                 cxnSp.x = new_x
@@ -165,17 +176,6 @@ class Connector(BaseShape):
             else:
                 cxnSp.flipH = False
                 cxnSp.x = x + cx
-                cxnSp.cx = dx - cx
-        else:
-            old_x = x + cx
-            dx = abs(new_x - old_x)
-            if new_x >= old_x:
-                cxnSp.cx = cx + dx
-            elif dx <= cx:
-                cxnSp.cx = cx - dx
-            else:
-                cxnSp.flipH = True
-                cxnSp.x = new_x
                 cxnSp.cx = dx - cx
 
     @property
