@@ -361,21 +361,9 @@ class SlideLayouts(ParentedElementProxy):
             raise IndexError("slide layout index out of range")
         return self.part.related_slide_layout(sldLayoutId.rId)
 
-    def __iter__(self) -> Iterator[SlideLayout]:
-        """Generate each |SlideLayout| in the collection, in sequence."""
-        for sldLayoutId in self._sldLayoutIdLst.sldLayoutId_lst:
-            yield self.part.related_slide_layout(sldLayoutId.rId)
-
     def __len__(self) -> int:
         """Support len() built-in function, e.g. `len(slides) == 4`."""
         return len(self._sldLayoutIdLst)
-
-    def get_by_name(self, name: str, default: SlideLayout | None = None) -> SlideLayout | None:
-        """Return SlideLayout object having `name`, or `default` if not found."""
-        for slide_layout in self:
-            if slide_layout.name == name:
-                return slide_layout
-        return default
 
     def index(self, slide_layout: SlideLayout) -> int:
         """Return zero-based index of `slide_layout` in this collection.
@@ -386,29 +374,6 @@ class SlideLayouts(ParentedElementProxy):
             if slide_layout == this_layout:
                 return idx
         raise ValueError("layout not in this SlideLayouts collection")
-
-    def remove(self, slide_layout: SlideLayout) -> None:
-        """Remove `slide_layout` from the collection.
-
-        Raises ValueError when `slide_layout` is in use; a slide layout which is the basis for one
-        or more slides cannot be removed.
-        """
-        # ---raise if layout is in use---
-        if slide_layout.used_by_slides:
-            raise ValueError("cannot remove slide-layout in use by one or more slides")
-
-        # ---target layout is identified by its index in this collection---
-        target_idx = self.index(slide_layout)
-
-        # --remove layout from p:sldLayoutIds of its master
-        # --this stops layout from showing up, but doesn't remove it from package
-        target_sldLayoutId = self._sldLayoutIdLst.sldLayoutId_lst[target_idx]
-        self._sldLayoutIdLst.remove(target_sldLayoutId)
-
-        # --drop relationship from master to layout
-        # --this removes layout from package, along with everything (only) it refers to,
-        # --including images (not used elsewhere) and hyperlinks
-        slide_layout.slide_master.part.drop_rel(target_sldLayoutId.rId)
 
 
 class SlideMaster(_BaseMaster):
