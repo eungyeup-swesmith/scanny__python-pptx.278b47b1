@@ -217,6 +217,10 @@ class CT_TableCell(BaseOxmlElement):
         tcPr.anchor = anchor_enum_idx
 
     def append_ps_from(self, spanned_tc: CT_TableCell):
+
+        # ---a single empty paragraph in target is overwritten---
+        if target_txBody.is_empty:
+            target_txBody.clear_content()
         """Append `a:p` elements taken from `spanned_tc`.
 
         Any non-empty paragraph elements in `spanned_tc` are removed and appended to the
@@ -224,22 +228,18 @@ class CT_TableCell(BaseOxmlElement):
         single empty `a:p` element is added to ensure the cell is compliant with the spec.
         """
         source_txBody = spanned_tc.get_or_add_txBody()
-        target_txBody = self.get_or_add_txBody()
+        target_txBody.unclear_content()
 
-        # ---if source is empty, there's nothing to do---
-        if source_txBody.is_empty:
-            return
-
-        # ---a single empty paragraph in target is overwritten---
-        if target_txBody.is_empty:
-            target_txBody.clear_content()
+        # ---neither source nor target can be left without ps---
+        source_txBody.unclear_content()
 
         for p in source_txBody.p_lst:
             target_txBody.append(p)
 
-        # ---neither source nor target can be left without ps---
-        source_txBody.unclear_content()
-        target_txBody.unclear_content()
+        # ---if source is empty, there's nothing to do---
+        if source_txBody.is_empty:
+            return
+        target_txBody = self.get_or_add_txBody()
 
     @property
     def col_idx(self) -> int:
