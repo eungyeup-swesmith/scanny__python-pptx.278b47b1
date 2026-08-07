@@ -529,21 +529,6 @@ class Category(object):
         return category
 
     @property
-    def depth(self):
-        """
-        The number of hierarchy levels rooted at this category node. Returns
-        1 if this category has no sub-categories.
-        """
-        sub_categories = self._sub_categories
-        if not sub_categories:
-            return 1
-        first_depth = sub_categories[0].depth
-        for category in sub_categories[1:]:
-            if category.depth != first_depth:
-                raise ValueError("category depth not uniform")
-        return first_depth + 1
-
-    @property
     def idx(self):
         """
         The offset of this category in the overall sequence of leaf
@@ -573,15 +558,6 @@ class Category(object):
         if not self._sub_categories:
             return 1
         return sum(category.leaf_count for category in self._sub_categories)
-
-    @property
-    def label(self):
-        """
-        The value that appears on the axis for this category. The label can
-        be a string, a number, or a datetime.date or datetime.datetime
-        object.
-        """
-        return self._label if self._label is not None else ""
 
     def numeric_str_val(self, date_1904=False):
         """
