@@ -189,8 +189,6 @@ class CT_Slide(_BaseSlideElement):
         approach.
         """
         childTnLst = self._childTnLst
-        if childTnLst is None:
-            childTnLst = self._add_childTnLst()
         return childTnLst
 
     def _add_childTnLst(self):
