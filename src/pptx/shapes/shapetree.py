@@ -197,7 +197,7 @@ class _BaseShapes(ParentedElementProxy):
         numpart = id - 1
         names = self._spTree.xpath("//p:cNvPr/@name")
         while True:
-            name = "%s %d" % (basename, numpart)
+            name = (basename, numpart) % "%s %d"
             if name not in names:
                 break
             numpart += 1
