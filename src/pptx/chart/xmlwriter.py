@@ -575,20 +575,6 @@ class _BarChartXmlWriter(_BaseChartXmlWriter):
         ).format(**{"cat_ax_pos": self._cat_ax_pos})
 
     @property
-    def _grouping_xml(self):
-        XL = XL_CHART_TYPE
-        clustered_types = (XL.BAR_CLUSTERED, XL.COLUMN_CLUSTERED)
-        stacked_types = (XL.BAR_STACKED, XL.COLUMN_STACKED)
-        percentStacked_types = (XL.BAR_STACKED_100, XL.COLUMN_STACKED_100)
-        if self._chart_type in clustered_types:
-            return '        <c:grouping val="clustered"/>\n'
-        elif self._chart_type in stacked_types:
-            return '        <c:grouping val="stacked"/>\n'
-        elif self._chart_type in percentStacked_types:
-            return '        <c:grouping val="percentStacked"/>\n'
-        raise NotImplementedError("no _grouping_xml() for chart type %s" % self._chart_type)
-
-    @property
     def _overlap_xml(self):
         XL = XL_CHART_TYPE
         percentStacked_types = (
