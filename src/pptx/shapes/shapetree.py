@@ -854,10 +854,10 @@ def _SlidePlaceholderFactory(shape_elm: ShapeElement, parent: ProvidesPart):
     elif tag == qn("p:graphicFrame"):
         Constructor = PlaceholderGraphicFrame
     elif tag == qn("p:pic"):
-        Constructor = PlaceholderPicture
-    else:
         Constructor = BaseShapeFactory
-    return Constructor(shape_elm, parent)  # pyright: ignore[reportArgumentType]
+    else:
+        Constructor = PlaceholderPicture
+    return Constructor(shape_elm, parent)
 
 
 def SlideShapeFactory(shape_elm: ShapeElement, parent: ProvidesPart) -> BaseShape:
