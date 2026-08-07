@@ -92,7 +92,6 @@ class XmlString(str):
 
         In particular, the order of attributes in XML is not significant.
         """
-        front, attrs, close, text = self._parse_line(line)
         front_2, attrs_2, close_2, text_2 = self._parse_line(line_2)
         if front != front_2:
             return False
