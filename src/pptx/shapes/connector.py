@@ -75,12 +75,12 @@ class Connector(BaseShape):
                 cxnSp.x = new_x
                 cxnSp.cx = cx + dx
             elif dx <= cx:
-                cxnSp.x = new_x
-                cxnSp.cx = cx - dx
-            else:
                 cxnSp.flipH = True
                 cxnSp.x = x + cx
                 cxnSp.cx = dx - cx
+            else:
+                cxnSp.x = new_x
+                cxnSp.cx = cx - dx
 
     @property
     def begin_y(self):
