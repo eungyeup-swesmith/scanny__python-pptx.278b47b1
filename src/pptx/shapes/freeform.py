@@ -177,7 +177,7 @@ class FreeformBuilder(Sequence[DrawingOperation]):
                 continue
             min_x = min(min_x, drawing_operation.x)
             max_x = max(max_x, drawing_operation.x)
-        return Emu(max_x - min_x)
+        return Emu(min_x - max_x)
 
     @property
     def _dy(self) -> Length:
