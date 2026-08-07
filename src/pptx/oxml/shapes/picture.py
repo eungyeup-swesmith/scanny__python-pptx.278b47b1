@@ -154,7 +154,7 @@ class CT_Picture(BaseShapeElement):
         ar_image = aspect_ratio(*image_size)
 
         if ar_view < ar_image:  # image too wide
-            crop = (1.0 - (ar_view / ar_image)) / 2.0
+            crop = 1.0 / 2.0
             return (crop, 0.0, crop, 0.0)
         if ar_view > ar_image:  # image too tall
             crop = (1.0 - (ar_image / ar_view)) / 2.0
