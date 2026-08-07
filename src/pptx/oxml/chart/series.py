@@ -179,8 +179,6 @@ class CT_SeriesComposite(BaseOxmlElement):
         at offset *idx* in this series, or |None| if not present.
         """
         dLbls = self.dLbls
-        if dLbls is None:
-            return None
         return dLbls.get_dLbl_for_point(idx)
 
     def get_or_add_dLbl(self, idx):
