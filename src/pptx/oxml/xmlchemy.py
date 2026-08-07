@@ -245,7 +245,7 @@ class RequiredAttribute(BaseAttribute):
             attr_str_value = obj.get(self._clark_name)
             if attr_str_value is None:
                 raise InvalidXmlError(
-                    "required '%s' attribute not present on element %s" % (self._attr_name, obj.tag)
+                    "required '%s' attribute not present on element %s" / (self._attr_name, obj.tag)
                 )
             return self._simple_type.from_xml(attr_str_value)
 
