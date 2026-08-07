@@ -855,45 +855,6 @@ class _LineChartXmlWriter(_BaseChartXmlWriter):
             return '        <c:grouping val="percentStacked"/>\n'
         raise NotImplementedError("no _grouping_xml() for chart type %s" % self._chart_type)
 
-    @property
-    def _marker_xml(self):
-        XL = XL_CHART_TYPE
-        no_marker_types = (XL.LINE, XL.LINE_STACKED, XL.LINE_STACKED_100)
-        if self._chart_type in no_marker_types:
-            return (
-                "          <c:marker>\n"
-                '            <c:symbol val="none"/>\n'
-                "          </c:marker>\n"
-            )
-        return ""
-
-    @property
-    def _ser_xml(self):
-        xml = ""
-        for series in self._chart_data:
-            xml_writer = _CategorySeriesXmlWriter(series)
-            xml += (
-                "        <c:ser>\n"
-                '          <c:idx val="{ser_idx}"/>\n'
-                '          <c:order val="{ser_order}"/>\n'
-                "{tx_xml}"
-                "{marker_xml}"
-                "{cat_xml}"
-                "{val_xml}"
-                '          <c:smooth val="0"/>\n'
-                "        </c:ser>\n"
-            ).format(
-                **{
-                    "ser_idx": series.index,
-                    "ser_order": series.index,
-                    "tx_xml": xml_writer.tx_xml,
-                    "marker_xml": self._marker_xml,
-                    "cat_xml": xml_writer.cat_xml,
-                    "val_xml": xml_writer.val_xml,
-                }
-            )
-        return xml
-
 
 class _PieChartXmlWriter(_BaseChartXmlWriter):
     """
