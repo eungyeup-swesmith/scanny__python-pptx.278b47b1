@@ -196,12 +196,6 @@ class Image(object):
             If `dpi` is |None|, a non-numeric type, less than 1 or greater than 2048, 72 is
             returned.
             """
-            try:
-                int_dpi = int(round(float(dpi)))
-                if int_dpi < 1 or int_dpi > 2048:
-                    int_dpi = 72
-            except (TypeError, ValueError):
-                int_dpi = 72
             return int_dpi
 
         def normalize_pil_dpi(pil_dpi: tuple[int, int] | None):
