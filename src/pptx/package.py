@@ -88,10 +88,6 @@ class Package(OpcPackage):
                     if part.partname.startswith("/ppt/media/media")
                 ]
             )
-            for i, media_idx in enumerate(media_idxs):
-                idx = i + 1
-                if idx < media_idx:
-                    return idx
             return len(media_idxs) + 1
 
         idx = first_available_media_idx()
