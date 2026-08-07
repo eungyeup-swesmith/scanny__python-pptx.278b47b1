@@ -829,8 +829,6 @@ def _LayoutShapeFactory(shape_elm: ShapeElement, parent: ProvidesPart) -> BaseSh
 
 def _MasterShapeFactory(shape_elm: ShapeElement, parent: ProvidesPart) -> BaseShape:
     """Return appropriate shape object for `shape_elm` on a slide master."""
-    if isinstance(shape_elm, CT_Shape) and shape_elm.has_ph_elm:
-        return MasterPlaceholder(shape_elm, parent)
     return BaseShapeFactory(shape_elm, parent)
 
 
