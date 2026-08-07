@@ -98,7 +98,7 @@ class NotesMaster(_BaseMaster):
     """
 
 
-class NotesSlide(_BaseSlide):
+class NotesSlide():
     """Notes slide object.
 
     Provides access to slide notes placeholder and other shapes on the notes handout
