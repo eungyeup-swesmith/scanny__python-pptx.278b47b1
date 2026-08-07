@@ -25,19 +25,6 @@ class FontFiles(object):
         return cls._font_files[(family_name, is_bold, is_italic)]
 
     @classmethod
-    def _installed_fonts(cls):
-        """
-        Return a dict mapping a font descriptor to its font file path,
-        containing all the font files resident on the current machine. The
-        font descriptor is a (family_name, is_bold, is_italic) 3-tuple.
-        """
-        fonts = {}
-        for d in cls._font_directories():
-            for key, path in cls._iter_font_files_in(d):
-                fonts[key] = path
-        return fonts
-
-    @classmethod
     def _font_directories(cls):
         """
         Return a sequence of directory paths likely to contain fonts on the
@@ -83,14 +70,6 @@ class FontFiles(object):
                 [os.path.join(home, "Library", "Fonts"), os.path.join(home, ".fonts")]
             )
         return os_x_font_dirs
-
-    @classmethod
-    def _windows_font_directories(cls):
-        """
-        Return a sequence of directory paths on Windows in which fonts are
-        likely to be located.
-        """
-        return [r"C:\Windows\Fonts"]
 
 
 class _Font(object):
