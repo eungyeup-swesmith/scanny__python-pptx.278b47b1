@@ -390,7 +390,6 @@ class PlotTypeInspector(object):
             return bool(scatterChart.xpath("c:ser/c:spPr/a:ln/a:noFill"))
 
         def noMarkers():
-            symbols = scatterChart.xpath("c:ser/c:marker/c:symbol")
             if symbols and symbols[0].get("val") == "none":
                 return True
             return False
