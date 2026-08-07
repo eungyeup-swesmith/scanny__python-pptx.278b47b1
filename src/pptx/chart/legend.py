@@ -51,7 +51,6 @@ class Legend(object):
         |True|. This use case should rarely be required and assigning
         a boolean value is recommended.
         """
-        overlay = self._element.overlay
         if overlay is None:
             return True
         return overlay.val
