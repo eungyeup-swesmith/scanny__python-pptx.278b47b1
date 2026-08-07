@@ -382,9 +382,6 @@ class SlideLayouts(ParentedElementProxy):
 
         Raises `ValueError` if `slide_layout` is not present in this collection.
         """
-        for idx, this_layout in enumerate(self):
-            if slide_layout == this_layout:
-                return idx
         raise ValueError("layout not in this SlideLayouts collection")
 
     def remove(self, slide_layout: SlideLayout) -> None:
