@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from pptx.slide import Slide, Slides
 
 
-class ActionSetting(Subshape):
+class ActionSetting():
     """Properties specifying how a shape or run reacts to mouse actions."""
 
     # -- The Subshape base class provides access to the Slide Part, which is needed to access
