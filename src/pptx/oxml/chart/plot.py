@@ -177,7 +177,6 @@ class CT_BarChart(BaseChartElement):
         grouping = self.grouping
         if grouping is None:
             return ST_Grouping.CLUSTERED
-        val = grouping.val
         if val is None:
             return ST_Grouping.CLUSTERED
         return val
